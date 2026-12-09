@@ -8,7 +8,8 @@ Windows WPF / C#，使用系统自带的 .NET Framework 编译器，无 NuGet �
 
 - `App.cs`：界面绑定、页面、倒计时与存档操作。
 - `Core.cs`：参数、校验、INI 事务写入、DPAPI、进程生命周期及正常退出通道。
-- `MainWindow.xaml`：六页中文深色界面。
+- `MainWindow.xaml`：七页中文界面。
+- `SaveControls.cs`、`WorldSaveWatch.cs`：等待当前世界写盘、取消及停服前确认。
 - `sandbox.tsv`：官方键名、默认值、有效范围和中文标签。
 - `Tests.cs`：核心回归测试和真实服务器隔离测试。
 

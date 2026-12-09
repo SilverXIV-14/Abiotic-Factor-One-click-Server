@@ -1,0 +1,10 @@
+PASS: missing directory shows setup action
+PASS: setup action routes to server settings
+PASS: no plan keeps cancel unavailable
+PASS: restart supports repetition
+PASS: choosing shutdown clears invalid repetition
+PASS: cancel action clears the plan
+PASS: save wait remains visible after navigation
+PASS: global cancel requests cancellation
+PASS: WPF resolves the installed Alimama Agile VF face
+PASS: the resolved font supplies letters and digits

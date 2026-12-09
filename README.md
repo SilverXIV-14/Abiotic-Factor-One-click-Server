@@ -1,6 +1,6 @@
 # GATE Control · 非生物因素一键开服器
 
-**Abiotic Factor One-click Server · v1.1.0 · Windows 10 / 11 x64 · 中文界面**
+**Abiotic Factor One-click Server · v1.3.0 · Windows 10 / 11 x64 · 中文界面**
 
 GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器的 Windows 桌面管理工具。通过七个中文页面集中管理启动参数、48 项沙盒规则、服务器进程、维护倒计时、世界存档和管理员白名单，减少手动编辑启动脚本与 INI 文件的操作。
 
@@ -8,11 +8,17 @@ GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器�
 
 ## 下载与预览
 
-- **[下载 GATE-Control-v1.1.0.zip](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/raw/refs/heads/main/downloads/GATE-Control-v1.1.0.zip)**：原始完整发布包，包含 EXE、源码、说明与测试记录。
-- [下载 GateControl.exe](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/raw/refs/heads/main/GateControl.exe)
+- **[下载 GATE-Control-v1.3.0.zip](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/download/v1.3.0/GATE-Control-v1.3.0.zip)**：包含 EXE、源码、说明、HTML 存档指南与测试记录。
+- [下载 GateControl.exe](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/download/v1.3.0/GateControl.exe)
 - [原始使用说明](使用说明.md) · [1.0.1 修复与升级说明](修复说明-1.0.1.md) · [全部沙盒参数](docs/SANDBOX.md)
 
 ![GATE Control 界面预览](界面预览.png)
+
+## 1.3.0 更新
+
+控制中心重新分区，新增跨页存档等待与取消；首次配置可直接进入服务器设置。界面优先使用本机阿里妈妈灵动体 VF，缺失字形由系统字体补齐。
+
+[发布页面](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/tag/v1.3.0) · [更新日志](docs/RELEASE-v1.3.0.md)
 
 ## 1.1.0 外观更新
 
@@ -40,7 +46,7 @@ GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器�
 2. 在“服务器设置”中自动识别或手动选择专用服务器根目录，程序会检查自身目录、Steam 注册表及游戏库、固定磁盘上的常见 SteamLibrary 目录。
 4. 如需调整玩法，进入“沙盒规则”，先“读取当前世界”，修改后“保存并应用规则”；也可勾选启动时应用规则。
 5. 回到“控制中心”启动，等待显示“世界已加载”。
-6. 维护前先在游戏内保存进度，再从工具正常停服。修改沙盒、白名单或处理存档时需处于停服状态。
+6. 维护时点击「保存后停止」或「保存后重启」，再在游戏内强制保存或等待游戏自行存档。修改沙盒、白名单或处理存档时需处于停服状态。
 
 **也可把 EXE 放在专用服务器根目录运行。** 游戏目录中的原有文件仍须保留。删除或移动开服器不会删除游戏存档和本地偏好。
 
@@ -93,6 +99,8 @@ GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器�
 完整默认值、范围及提示见 [48 项沙盒参数表](docs/SANDBOX.md)。
 
 ## 进程控制与定时维护
+
+- 停服和重启前先等待新的世界存档，最长 6 分钟。定时任务若未确认保存则取消；手动操作默认保持服务器运行。
 
 - 仅检测到 `Facility` 地图加载完成才显示“世界已加载”；`ServerEntry` 或进程存活都不作为成功开服的依据。
 - 识别存档损坏日志后显示错误并取消计划；启动前会拦截空世界目录或只有沙盒配置的旧目录。
@@ -148,9 +156,9 @@ v1.0.1 将规则移到独立配置目录，使用 `SandboxIniPath` 加载，不�
 
 ```text
 .
-├── GateControl.exe             # 原始 v1.0.1 程序
+├── GateControl.exe             # 当前发布版程序
 ├── README.md                   # 仓库软件说明
-├── SHA256.txt                  # 原始 EXE 校验值
+├── SHA256.txt                  # 当前 EXE 校验值
 ├── 界面预览.png
 ├── 使用说明.md / 修复说明-1.0.1.md
 ├── downloads/                  # 未改动的原始 ZIP
@@ -158,7 +166,7 @@ v1.0.1 将规则移到独立配置目录，使用 `SandboxIniPath` 加载，不�
 ├── source/
 │   ├── App.cs                  # 界面交互、计时、备份导入、白名单
 │   ├── Core.cs                 # 配置校验、INI、DPAPI、路径及进程控制
-│   ├── MainWindow.xaml         # 六页 WPF 界面
+│   ├── MainWindow.xaml         # 七页 WPF 界面
 │   ├── sandbox.tsv             # 48 项规则定义
 │   ├── Tests.cs                # 自检及隔离服务器测试
 │   ├── AssemblyInfo.cs         # 版本和目标框架
@@ -187,13 +195,7 @@ Get-Content $report
 其他诊断参数见 [源码说明](source/README.md)。`--integration` 会修改指定服务器副本并启动真实进程，只能用于可丢弃的隔离副本。不要指向生产服务器目录。
 
 ## 验证记录与适用边界
-原始 EXE 的 SHA-256：
-
-```text
-6D834E792A573FF66F0E37683FE191A7FAF941EA05E694FB2A8D23171798504C
-```
-
-本仓库整理时已核对该值与随包 `SHA256.txt` 一致。可用 `Get-FileHash .\GateControl.exe -Algorithm SHA256` 自行核对。哈希用于文件一致性检查。
+最新 EXE 校验值见 [SHA256.txt](SHA256.txt)。可运行 `Get-FileHash .\GateControl.exe -Algorithm SHA256` 核对下载文件。
 
 ## 常见问题
 
@@ -211,7 +213,7 @@ Get-Content $report
 
 ## 文档来源与项目性质
 
-本 README 根据 v1.0.1 包内源码、字段表、使用说明和测试记录整理。原包声明其参数依据于 2026-10-21 核对，下列链接供查阅；本次上传未重新认证它们与后续游戏版本的兼容性：
+本 README 根据随包源码、字段表、使用说明和测试记录维护。原包声明其参数依据于 2026-10-21 核对，下列链接供查阅；本次上传未重新认证它们与后续游戏版本的兼容性：
 
 - [服务器启动参数](https://github.com/DFJacob/AbioticFactorDedicatedServer/wiki/Technical-%E2%80%90-Launch-Parameters)
 - [沙盒选项](https://github.com/DFJacob/AbioticFactorDedicatedServer/wiki/Technical-%E2%80%90-Sandbox-Options)

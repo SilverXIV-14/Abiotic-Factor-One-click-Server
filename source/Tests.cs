@@ -43,8 +43,37 @@ namespace GateControl {
    p.World="Different";Throws("sandbox cannot silently follow a different world",()=>Launch.Validate(p));
    var task=new Countdown();task.Set(1,true,true);Check("countdown not early",!task.TakeDue(DateTime.UtcNow));Check("countdown fires once",task.TakeDue(DateTime.UtcNow.AddMinutes(2))&&!task.TakeDue(DateTime.UtcNow.AddMinutes(3)));task.Set(1,false,false);task.Cancel();Check("cancel removes schedule",!task.DueUtc.HasValue&&!task.Repeat);Throws("invalid repeating shutdown rejected",()=>task.Set(1,false,true));Throws("invalid delay rejected",()=>task.Set(Double.NaN,false,false));
    string source=Path.Combine(root,"world source");Directory.CreateDirectory(source);File.WriteAllText(Path.Combine(source,"World.sav"),"fixture");string dest=Path.Combine(root,"world copied");Files.CopyTree(source,dest);Check("migration copies without deleting source",File.ReadAllText(Path.Combine(dest,"World.sav"))=="fixture"&&File.Exists(Path.Combine(source,"World.sav")));Throws("copy refuses overwrite",()=>Files.CopyTree(source,dest));Check("valid server directory detection",Paths.NormalizeRoot(Path.GetDirectoryName(Paths.Exe(root)))==root);
+   CheckSaveWait(root);
    results.Add("TOTAL PASS: "+results.Count);File.WriteAllLines(report,results,Encoding.UTF8);return 0;
   }catch(Exception e){results.Add(e.ToString());File.WriteAllLines(report,results,Encoding.UTF8);return 1;}}
+  static void CheckSaveWait(string root){
+   string world=Path.Combine(root,"save-observation");Directory.CreateDirectory(world);
+   string log=Path.Combine(root,"save-watch.log");
+   string meta=Path.Combine(world,"WorldSave_MetaData.sav"), area=Path.Combine(world,"WorldSave_Facility.sav");
+   File.WriteAllText(meta,"old");File.WriteAllText(area,"area");
+   File.WriteAllText(log,"LogAbiotic: Error: Failed to complete save, check logs\n");
+   Func<WorldSaveWatch> watch=()=>new WorldSaveWatch(world,log,TimeSpan.FromMilliseconds(80),TimeSpan.FromMilliseconds(20));
+   var old=watch();File.WriteAllText(Path.Combine(world,"SandboxSettings.ini"),"[SandboxSettings]");
+   File.WriteAllText(area,"area edit without world metadata");
+   Check("save wait ignores old metadata, earlier log errors, and unrelated writes",old.WaitAsync(()=>true,TimeSpan.FromMilliseconds(180),CancellationToken.None).Result==SaveWaitOutcome.TimedOut);
+   var metadataOnly=watch();Thread.Sleep(35);File.WriteAllText(meta,"metadata alone");
+   Check("metadata alone does not authorize stopping",metadataOnly.WaitAsync(()=>true,TimeSpan.FromMilliseconds(180),CancellationToken.None).Result==SaveWaitOutcome.TimedOut);
+   var good=watch();Thread.Sleep(35);File.WriteAllText(area,"fresh world state");File.WriteAllText(meta,"new");
+   Check("fresh metadata and fresh stable world payload satisfy wait",good.WaitAsync(()=>true,TimeSpan.FromMilliseconds(600),CancellationToken.None).Result==SaveWaitOutcome.Observed);
+   var writing=watch();Thread.Sleep(35);File.WriteAllText(area,"new payload");
+   using(var file=new FileStream(meta,FileMode.Create,FileAccess.Write,FileShare.ReadWrite)){
+    file.WriteByte(10);file.Flush();
+    Check("save wait cannot finish with an open writer",writing.WaitAsync(()=>true,TimeSpan.FromMilliseconds(180),CancellationToken.None).Result==SaveWaitOutcome.TimedOut);
+   }
+   var failed=watch();Thread.Sleep(35);File.WriteAllText(area,"failed save payload");File.WriteAllText(meta,"another new save");
+   File.AppendAllText(log,"[2026.12.09-02.00.00:000][  0]LogAbiotic: Error: *** Failed to save player for path example\n");
+   Check("new save failure overrides fresh disk evidence",failed.WaitAsync(()=>true,TimeSpan.FromMilliseconds(600),CancellationToken.None).Result==SaveWaitOutcome.WriteFailed);
+   Check("stopped server is not reported saved",watch().WaitAsync(()=>false,TimeSpan.FromSeconds(1),CancellationToken.None).Result==SaveWaitOutcome.ServerExited);
+   using(var cancelled=new CancellationTokenSource()){
+    cancelled.Cancel();Check("cancelled wait never approves stop",watch().WaitAsync(()=>true,TimeSpan.FromSeconds(1),cancelled.Token).Result==SaveWaitOutcome.Cancelled);
+   }
+  }
+
   public static int Integration(string root,string data,string report){
    var lines=new List<string>();var runner=new ServerRunner(data);
    try{
