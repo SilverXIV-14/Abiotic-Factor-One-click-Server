@@ -2,7 +2,9 @@
 
 Windows WPF / C#，使用系统自带的 .NET Framework 编译器，无 NuGet 包。
 
-在本目录执行 `powershell -NoProfile -File .\build.ps1`，输出到上一级 `build\GateControl.exe`。需要 Windows 64 位及 .NET Framework 4.8。`build.ps1` 引用系统 Framework / WPF 程序集，并嵌入界面、48 项沙盒字段和图标。
+解压完整发布包后，在本目录执行 `powershell -NoProfile -File .\build.ps1`，输出到上一级 `build\GateControl.exe`。构建需要 Windows 64 位及 .NET Framework 4.8。脚本从发布包的 EXE 读取字体与授权资源，不要求本机安装字体。
+
+若只有源码，执行 `powershell -NoProfile -File .\build.ps1 -FontArchive "<阿里妈妈灵动体原版 ZIP 路径>"`。脚本将压缩包中的原版 TTF 与授权声明直接嵌入 WPF 资源。字体版权所有：阿里妈妈（淘宝〔中国〕软件有限公司）。
 
 文件：
 

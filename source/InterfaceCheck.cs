@@ -45,8 +45,13 @@ namespace GateControl {
    }finally{saveWait.Dispose();saveWait=null;UpdateSaveControls(false);}
    var font=new Typeface(Window.FontFamily,FontStyles.Normal,FontWeights.Normal,FontStretches.Normal);
    GlyphTypeface glyph;
-   expect(font.TryGetGlyphTypeface(out glyph)&&glyph.FamilyNames.Values.Any(n=>n=="Alimama Agile VF"),"WPF resolves the installed Alimama Agile VF face");
+   expect(font.TryGetGlyphTypeface(out glyph)&&glyph.FamilyNames.Values.Any(n=>n=="Alimama Agile VF"),"WPF resolves the Alimama Agile VF face");
+   expect(glyph.FontUri.Scheme=="pack"&&glyph.FontUri.AbsoluteUri.EndsWith("/fonts/alimamaagilevf-thin.ttf",StringComparison.OrdinalIgnoreCase),"the resolved font comes from the EXE resource, not the installed font");
    expect(glyph.CharacterToGlyphMap.ContainsKey((int)'G')&&glyph.CharacterToGlyphMap.ContainsKey((int)'0'),"the resolved font supplies letters and digits");
+   var license=Application.GetResourceStream(new Uri("pack://application:,,,/fonts/license.txt"));
+   using(var reader=new StreamReader(license.Stream)){
+    expect(reader.ReadToEnd().Contains("淘宝（中国）软件有限公司"),"the embedded license identifies the font copyright holder");
+   }
    Window.Close();
   }
  }

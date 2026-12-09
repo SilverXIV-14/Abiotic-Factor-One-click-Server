@@ -50,7 +50,9 @@ namespace GateControl {
   void Status(string message){L("FooterText").Text=message;events.Enqueue("["+DateTime.Now.ToString("HH:mm:ss")+"] "+message);while(events.Count>80)events.Dequeue();}
   bool Confirm(string message){return MessageBox.Show(Window,message,"GATE Control",MessageBoxButton.YesNo,MessageBoxImage.Question)==MessageBoxResult.Yes;}
   public Controller(string dir){
-   dataDir=dir;Window=(Window)XamlReader.Parse(Files.Resource("MainWindow.xaml"));runner=new ServerRunner(dir);
+   dataDir=dir;Window=(Window)XamlReader.Parse(Files.Resource("MainWindow.xaml"));
+   Window.FontFamily=new FontFamily(new Uri("pack://application:,,,/"),"./fonts/#Alimama Agile VF, Microsoft YaHei UI, Segoe UI");
+   runner=new ServerRunner(dir);
    string loadWarning="";try{profile=Files.Load<Profile>(Path.Combine(dir,"profile.xml"));var a=profile.ServerPassword;var b=profile.AdminPassword;}catch(Exception e){profile=new Profile();loadWarning="旧配置无法读取，原文件保留，请重新设置。"+e.Message;}
    if(Paths.Valid(AppDomain.CurrentDomain.BaseDirectory))profile.Root=AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
    if(!Paths.Valid(profile.Root))profile.Root=Paths.Detect();
@@ -69,6 +71,14 @@ namespace GateControl {
   Profile Location(){var p=new Profile{Root=Paths.NormalizeRoot(T("RootBox").Text),World=T("WorldBox").Text};Paths.ValidateWorld(p.World);return p;}
   void RequireStopped(Profile p){if(busy||runner.Alive||Launch.OtherServer(p.Root))throw new InvalidOperationException("请先停止该服务器，再修改文件或处理存档。");}
   void Wire(){
+   On("FontLicenseButton",()=>{
+    var license=Application.GetResourceStream(new Uri("pack://application:,,,/fonts/license.txt"));
+    using(var reader=new StreamReader(license.Stream,Encoding.UTF8,true)){
+     var copy=new TextBox{Text=reader.ReadToEnd(),IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(16)};
+     copy.FontFamily=Window.FontFamily;copy.FontSize=Window.FontSize;
+     new Window{Title="阿里妈妈灵动体授权声明",Owner=Window,WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=660,Height=510,Content=copy,ShowInTaskbar=false}.ShowDialog();
+    }
+   });
    string[] pages={"Overview","Settings","Sandbox","Schedule","Saves","Logs"};foreach(string page in pages){string current=page;C<RadioButton>("Nav"+page).Checked+=(s,e)=>Navigate(current);}
    On("GoSettingsButton",()=>{Navigate("Settings");T("RootBox").Focus();});On("BrowseButton",()=>{var path=PickFolder("选择专用服务器根目录",T("RootBox").Text);if(path!=null){T("RootBox").Text=Paths.NormalizeRoot(path);LoadSandbox(false);RefreshOverview();Status("已选择服务器目录。保存设置后会记住此位置。");}});
    On("DetectButton",()=>{var root=Paths.Detect();if(root=="")throw new DirectoryNotFoundException("未找到安装目录，请手动选择。");T("RootBox").Text=root;LoadSandbox(false);RefreshOverview();Status("已自动识别 Steam 服务器安装目录。");});

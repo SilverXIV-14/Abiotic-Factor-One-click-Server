@@ -1,6 +1,6 @@
 # GATE Control · 非生物因素一键开服器
 
-**Abiotic Factor One-click Server · v1.3.0 · Windows 10 / 11 x64 · 中文界面**
+**Abiotic Factor One-click Server · v1.3.1 · Windows 10 / 11 x64 · 中文界面**
 
 GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器的 Windows 桌面管理工具。通过七个中文页面集中管理启动参数、48 项沙盒规则、服务器进程、维护倒计时、世界存档和管理员白名单，减少手动编辑启动脚本与 INI 文件的操作。
 
@@ -8,15 +8,21 @@ GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器�
 
 ## 下载与预览
 
-- **[下载 GATE-Control-v1.3.0.zip](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/download/v1.3.0/GATE-Control-v1.3.0.zip)**：包含 EXE、源码、说明、HTML 存档指南与测试记录。
-- [下载 GateControl.exe](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/download/v1.3.0/GateControl.exe)
+- **[下载 GATE-Control-v1.3.1.zip](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/download/v1.3.1/GATE-Control-v1.3.1.zip)**：包含 EXE、源码、说明、HTML 存档指南与测试记录。
+- [下载 GateControl.exe](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/download/v1.3.1/GateControl.exe)
 - [原始使用说明](使用说明.md) · [1.0.1 修复与升级说明](修复说明-1.0.1.md) · [全部沙盒参数](docs/SANDBOX.md)
 
 ![GATE Control 界面预览](界面预览.png)
 
+## 1.3.1 更新：内嵌字体
+
+EXE 直接加载随程序内嵌的阿里妈妈灵动体 VF，无需安装字体。缺少的字形仍使用系统字体补齐。授权声明可在「日志与帮助 → 查看字体授权」中查看。
+
+[发布页面](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/tag/v1.3.1) · [更新日志](docs/RELEASE-v1.3.1.md)
+
 ## 1.3.0 更新
 
-控制中心重新分区，新增跨页存档等待与取消；首次配置可直接进入服务器设置。界面优先使用本机阿里妈妈灵动体 VF，缺失字形由系统字体补齐。
+控制中心重新分区，新增跨页存档等待与取消；首次配置可直接进入服务器设置。v1.3.0 开始支持阿里妈妈灵动体 VF。
 
 [发布页面](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/tag/v1.3.0) · [更新日志](docs/RELEASE-v1.3.0.md)
 
