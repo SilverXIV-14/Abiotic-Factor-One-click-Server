@@ -20,14 +20,6 @@ GATE Control 是面向《非生物因素》（Abiotic Factor）专用服务器�
 
 [发布页面](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/tag/v1.3.0) · [更新日志](docs/RELEASE-v1.3.0.md)
 
-## 1.1.0 外观更新
-
-新增五套配色、PNG/JPG 背景与可调毛玻璃效果。文字和输入框不参与模糊，页眉与内容面板保留深色遮罩。设置自动保存，可随时恢复默认。
-
-[1.1.0 发布页面](https://github.com/SilverXIV-14/Abiotic-Factor-One-click-Server/releases/tag/v1.1.0) · [外观更新说明](外观更新说明.md)
-
-![外观设置](外观设置预览.png)
-
 ## 运行条件
 
 | 项目 | 要求 |
